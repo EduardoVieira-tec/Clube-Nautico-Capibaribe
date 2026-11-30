@@ -5,6 +5,12 @@
    Identidade: alvirrubro. O destaque do visual são as listras
    verticais da camisa, usadas só no fim do cabeçalho e no topo
    do rodapé. O resto fica calmo.
+
+   Breakpoints:
+   - Desktop: acima de 1024px
+   - Tablet:  até 1024px
+   - Tablet pequeno / celular grande: até 760px
+   - Celular: até 480px
    ========================================================== */
 
 :root {
@@ -19,10 +25,14 @@
     --titulo: "Oswald", "Arial Narrow", sans-serif;
     --texto: "Source Serif 4", Georgia, serif;
 
+    --listra: 28px;
+    --faixa: 16px;
+    --margem: 1.25rem;
+
     --listras: repeating-linear-gradient(
         90deg,
-        var(--branco) 0 28px,
-        var(--vermelho) 28px 56px
+        var(--branco) 0 var(--listra),
+        var(--vermelho) var(--listra) calc(var(--listra) * 2)
     );
 }
 
@@ -35,6 +45,8 @@
 
 html {
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
 }
 
 body {
@@ -44,6 +56,7 @@ body {
     font-family: var(--texto);
     font-size: 1.0625rem;
     line-height: 1.7;
+    overflow-x: hidden;
 }
 
 img {
@@ -58,6 +71,7 @@ h3 {
     font-family: var(--titulo);
     line-height: 1.15;
     margin: 0;
+    overflow-wrap: break-word;
 }
 
 p {
@@ -84,7 +98,10 @@ header {
     align-items: center;
     column-gap: 2rem;
     row-gap: 0.75rem;
-    padding: 2.5rem max(1.25rem, calc((100% - 1080px) / 2)) 3.25rem;
+    padding-top: 2.5rem;
+    padding-bottom: calc(var(--faixa) + 1.75rem);
+    padding-left: max(var(--margem), calc((100% - 1080px) / 2), env(safe-area-inset-left));
+    padding-right: max(var(--margem), calc((100% - 1080px) / 2), env(safe-area-inset-right));
     background: var(--vermelho);
     color: var(--branco);
 }
@@ -95,14 +112,14 @@ header::after {
     left: 0;
     right: 0;
     bottom: 0;
-    height: 16px;
+    height: var(--faixa);
     background: var(--listras);
 }
 
 header h1 {
     grid-area: titulo;
     align-self: end;
-    font-size: clamp(2.2rem, 6vw, 4rem);
+    font-size: clamp(2rem, 6vw, 4rem);
     font-weight: 700;
     letter-spacing: 0.02em;
 }
@@ -127,6 +144,9 @@ header img {
 }
 
 #menu a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     padding: 0.3rem 0.75rem;
     border-bottom: 2px solid transparent;
     color: var(--branco);
@@ -149,7 +169,9 @@ header :focus-visible {
 main {
     max-width: 1080px;
     margin: 0 auto;
-    padding: 3.5rem 1.25rem 2rem;
+    padding: 3.5rem var(--margem) 2rem;
+    padding-left: max(var(--margem), env(safe-area-inset-left));
+    padding-right: max(var(--margem), env(safe-area-inset-right));
 }
 
 main > section {
@@ -163,7 +185,7 @@ main > #mensagem + section {
 
 h2 {
     margin-bottom: 1.75rem;
-    font-size: clamp(1.7rem, 4vw, 2.3rem);
+    font-size: clamp(1.6rem, 4vw, 2.3rem);
     font-weight: 600;
     color: var(--vinho);
 }
@@ -202,6 +224,7 @@ h2::after {
 /* ---------- Botão e mensagem ---------- */
 #botao {
     display: block;
+    min-height: 48px;
     margin: 3rem auto 0;
     padding: 0.7rem 2rem;
     border: 0;
@@ -212,6 +235,7 @@ h2::after {
     font-size: 1.15rem;
     letter-spacing: 0.04em;
     cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
     transition: background 0.2s, transform 0.1s;
 }
 
@@ -264,7 +288,7 @@ h2::after {
 /* ---------- Ídolos ---------- */
 .articles {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.75rem;
 }
 
@@ -301,7 +325,8 @@ article p {
 footer {
     position: relative;
     margin-top: 4rem;
-    padding: 3.25rem 1.25rem 2.25rem;
+    padding: calc(var(--faixa) + 2.25rem) var(--margem) 2.25rem;
+    padding-bottom: max(2.25rem, env(safe-area-inset-bottom));
     background: var(--tinta);
     color: var(--branco);
     text-align: center;
@@ -313,17 +338,20 @@ footer::before {
     left: 0;
     right: 0;
     top: 0;
-    height: 16px;
+    height: var(--faixa);
     background: var(--listras);
 }
 
 footer p {
     margin: 0 0 0.4rem;
+    overflow-wrap: anywhere;
 }
 
 footer a,
 .link-social {
+    display: inline-block;
     margin: 0 0.6rem;
+    padding: 0.4rem 0;
     font-family: var(--titulo);
     font-size: 1.1rem;
     letter-spacing: 0.04em;
@@ -342,8 +370,60 @@ footer :focus-visible {
     outline-color: var(--branco);
 }
 
-/* ---------- Telas menores ---------- */
+/* ==========================================================
+   TABLET (até 1024px)
+   ========================================================== */
+@media (max-width: 1024px) {
+    :root {
+        --margem: 1.75rem;
+    }
+
+    header {
+        column-gap: 1.5rem;
+        padding-top: 2rem;
+    }
+
+    header img {
+        width: 96px;
+        height: 96px;
+    }
+
+    main {
+        padding-top: 3rem;
+    }
+
+    main > section + section,
+    main > #mensagem + section {
+        margin-top: 3.5rem;
+    }
+
+    #historia {
+        gap: 0 2rem;
+    }
+
+    /* 3 ídolos em 2 colunas: o terceiro centraliza na linha de baixo */
+    .articles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem;
+    }
+
+    article:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: calc(50% - 0.75rem);
+    }
+}
+
+/* ==========================================================
+   TABLET PEQUENO / CELULAR GRANDE (até 760px)
+   ========================================================== */
 @media (max-width: 760px) {
+    :root {
+        --margem: 1.25rem;
+        --listra: 22px;
+        --faixa: 14px;
+    }
+
     header {
         grid-template-columns: 1fr;
         grid-template-areas:
@@ -353,11 +433,12 @@ footer :focus-visible {
         justify-items: center;
         text-align: center;
         row-gap: 1rem;
+        padding-top: 1.75rem;
     }
 
     header img {
-        width: 92px;
-        height: 92px;
+        width: 88px;
+        height: 88px;
     }
 
     header h1 {
@@ -373,12 +454,134 @@ footer :focus-visible {
         padding-top: 2.5rem;
     }
 
+    main > section + section,
+    main > #mensagem + section {
+        margin-top: 3rem;
+    }
+
+    /* História: foto em cima, texto embaixo */
     #historia {
         grid-template-columns: 1fr;
     }
 
     #historia img {
         margin-bottom: 1.5rem;
+    }
+
+    #historia p {
+        max-width: none;
+    }
+
+    #conquistas ul {
+        max-width: none;
+    }
+
+    #conquistas li {
+        font-size: 1.25rem;
+    }
+}
+
+/* ==========================================================
+   CELULAR (até 480px)
+   ========================================================== */
+@media (max-width: 480px) {
+    :root {
+        --margem: 1rem;
+        --listra: 18px;
+        --faixa: 12px;
+    }
+
+    body {
+        font-size: 1rem;
+        line-height: 1.65;
+    }
+
+    header {
+        padding-top: 1.5rem;
+        padding-bottom: calc(var(--faixa) + 1.25rem);
+    }
+
+    header img {
+        width: 76px;
+        height: 76px;
+        padding: 6px;
+    }
+
+    #menu {
+        gap: 0 0.25rem;
+    }
+
+    #menu a {
+        padding: 0.3rem 0.6rem;
+        font-size: 1.05rem;
+    }
+
+    main {
+        padding-top: 2rem;
+        padding-bottom: 1rem;
+    }
+
+    h2 {
+        margin-bottom: 1.25rem;
+    }
+
+    #botao {
+        width: 100%;
+    }
+
+    #mensagem {
+        font-size: 1.25rem;
+    }
+
+    #conquistas li {
+        padding-left: 0.9rem;
+        font-size: 1.15rem;
+    }
+
+    #conquistas li + p {
+        padding-left: 0.9rem;
+    }
+
+    /* Ídolos: uma coluna, cards centralizados e com foto mais baixa */
+    .articles {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+    }
+
+    article,
+    article:last-child:nth-child(odd) {
+        width: 100%;
+        max-width: 460px;
+        justify-self: center;
+    }
+
+    article img {
+        aspect-ratio: 4 / 3;
+        object-position: center 20%;
+    }
+
+    article h3 {
+        font-size: 1.5rem;
+    }
+
+    article p {
+        padding: 1rem;
+    }
+
+    footer {
+        margin-top: 3rem;
+    }
+
+    footer a,
+    .link-social {
+        margin: 0 0.5rem;
+    }
+}
+
+/* ---------- Celular na horizontal (pouca altura) ---------- */
+@media (max-height: 480px) and (orientation: landscape) {
+    header {
+        padding-top: 1.25rem;
     }
 }
 
