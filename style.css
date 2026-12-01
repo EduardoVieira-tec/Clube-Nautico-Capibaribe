@@ -595,3 +595,393 @@ footer :focus-visible {
         transition: none !important;
     }
 }
+
+/* ==========================================================
+   RESPONSIVIDADE EXTRA PARA CELULARES
+   Complemento do CSS existente
+   ========================================================== */
+
+/* ---------- Ajustes gerais ---------- */
+
+html {
+    width: 100%;
+    overflow-x: clip;
+}
+
+body {
+    width: 100%;
+    min-width: 0;
+    overflow-x: clip;
+}
+
+header,
+main,
+footer,
+section,
+article {
+    min-width: 0;
+}
+
+h1,
+h2,
+h3,
+p,
+li,
+a {
+    overflow-wrap: anywhere;
+}
+
+/* ---------- Tablets e celulares grandes ---------- */
+
+@media (max-width: 760px) {
+
+    :root {
+        --margem: 1.25rem;
+    }
+
+    header {
+        width: 100%;
+        padding-left: var(--margem);
+        padding-right: var(--margem);
+        gap: 1rem;
+    }
+
+    header h1 {
+        width: 100%;
+        font-size: clamp(1.8rem, 6vw, 2.8rem);
+        line-height: 1.15;
+    }
+
+    #menu {
+        width: 100%;
+        max-width: 100%;
+        justify-content: center;
+        gap: 0.25rem;
+    }
+
+    #menu a {
+        font-size: 1.05rem;
+        padding: 0.4rem 0.65rem;
+    }
+
+    main {
+        width: 100%;
+        padding-left: var(--margem);
+        padding-right: var(--margem);
+    }
+
+    #historia {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.25rem;
+    }
+
+    #historia h2 {
+        grid-column: 1;
+        margin-bottom: 0;
+    }
+
+    #historia img {
+        width: 100%;
+        max-width: 100%;
+        margin-bottom: 0;
+        height: auto;
+    }
+
+    #historia p {
+        width: 100%;
+        max-width: none;
+        margin-bottom: 1rem;
+    }
+
+    .articles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+    }
+
+    article,
+    article:last-child:nth-child(odd) {
+        width: 100%;
+        max-width: none;
+        min-width: 0;
+        justify-self: stretch;
+    }
+
+    article img {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+    }
+
+    article h3 {
+        padding: 1rem 0.75rem;
+        font-size: clamp(1.25rem, 3vw, 1.6rem);
+    }
+
+    article p {
+        padding: 1rem;
+        font-size: 1rem;
+        line-height: 1.6;
+    }
+}
+
+/* ---------- Celulares pequenos ---------- */
+
+@media (max-width: 480px) {
+
+    :root {
+        --margem: 1rem;
+        --listra: 18px;
+        --faixa: 12px;
+    }
+
+    body {
+        font-size: 1rem;
+        line-height: 1.65;
+    }
+
+    header {
+        padding-top: 1.5rem;
+        padding-bottom: calc(var(--faixa) + 1.25rem);
+        padding-left: max(var(--margem), env(safe-area-inset-left));
+        padding-right: max(var(--margem), env(safe-area-inset-right));
+    }
+
+    header img {
+        width: 76px;
+        height: 76px;
+        padding: 6px;
+    }
+
+    header h1 {
+        font-size: clamp(1.6rem, 7vw, 2.2rem);
+        letter-spacing: 0.01em;
+    }
+
+    #menu {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.25rem;
+    }
+
+    #menu a {
+        min-height: 44px;
+        padding: 0.35rem 0.55rem;
+        font-size: 1rem;
+        letter-spacing: 0.02em;
+    }
+
+    main {
+        padding-top: 2rem;
+        padding-bottom: 1.5rem;
+        padding-left: max(var(--margem), env(safe-area-inset-left));
+        padding-right: max(var(--margem), env(safe-area-inset-right));
+    }
+
+    main > section + section,
+    main > #mensagem + section {
+        margin-top: 2.5rem;
+    }
+
+    h2 {
+        font-size: clamp(1.5rem, 6vw, 1.9rem);
+        margin-bottom: 1.25rem;
+    }
+
+    h2::after {
+        width: 48px;
+        height: 3px;
+    }
+
+    #historia {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1rem;
+    }
+
+    #historia h2 {
+        grid-column: 1;
+        margin-bottom: 0.5rem;
+    }
+
+    #historia img {
+        width: 100%;
+        border-radius: 4px;
+    }
+
+    #historia p {
+        font-size: 1rem;
+        line-height: 1.7;
+        margin-bottom: 0.75rem;
+    }
+
+    #botao {
+        width: 100%;
+        max-width: 100%;
+        min-height: 48px;
+        margin-top: 2rem;
+        padding: 0.75rem 1rem;
+        font-size: 1.05rem;
+    }
+
+    #mensagem {
+        font-size: 1.2rem;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+    }
+
+    #conquistas ul {
+        width: 100%;
+        max-width: none;
+    }
+
+    #conquistas li {
+        margin-top: 1.5rem;
+        padding-left: 0.75rem;
+        font-size: 1.1rem;
+        line-height: 1.4;
+    }
+
+    #conquistas li + p {
+        padding-left: 0.75rem;
+        font-size: 0.95rem;
+    }
+
+    .articles {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.25rem;
+    }
+
+    article,
+    article:last-child:nth-child(odd) {
+        width: 100%;
+        max-width: 420px;
+        justify-self: center;
+    }
+
+    article h3 {
+        padding: 1rem;
+        font-size: 1.4rem;
+    }
+
+    article img {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        object-position: center 20%;
+    }
+
+    article p {
+        padding: 1rem;
+        font-size: 0.95rem;
+        line-height: 1.65;
+    }
+
+    footer {
+        margin-top: 2.5rem;
+        padding-top: calc(var(--faixa) + 1.75rem);
+        padding-left: max(var(--margem), env(safe-area-inset-left));
+        padding-right: max(var(--margem), env(safe-area-inset-right));
+        padding-bottom: max(1.75rem, env(safe-area-inset-bottom));
+    }
+
+    footer p {
+        font-size: 0.95rem;
+    }
+
+    footer a,
+    .link-social {
+        margin: 0.25rem 0.4rem;
+        font-size: 1rem;
+    }
+}
+
+/* ---------- Celulares muito pequenos ---------- */
+
+@media (max-width: 360px) {
+
+    :root {
+        --margem: 0.85rem;
+    }
+
+    header h1 {
+        font-size: 1.55rem;
+    }
+
+    #menu {
+        gap: 0.15rem;
+    }
+
+    #menu a {
+        padding: 0.35rem 0.4rem;
+        font-size: 0.95rem;
+    }
+
+    main {
+        padding-top: 1.75rem;
+    }
+
+    h2 {
+        font-size: 1.45rem;
+    }
+
+    #conquistas li {
+        font-size: 1.05rem;
+    }
+
+    article h3 {
+        font-size: 1.3rem;
+    }
+}
+
+/* ---------- Celular na horizontal ---------- */
+
+@media (max-height: 480px) and (orientation: landscape) {
+
+    header {
+        grid-template-columns: auto minmax(0, 1fr);
+        grid-template-areas:
+            "logo titulo"
+            "logo menu";
+        justify-items: stretch;
+        text-align: left;
+        column-gap: 1rem;
+        row-gap: 0.5rem;
+        padding-top: 1rem;
+    }
+
+    header img {
+        width: 64px;
+        height: 64px;
+    }
+
+    header h1 {
+        text-align: left;
+        font-size: clamp(1.5rem, 4vw, 2rem);
+    }
+
+    #menu {
+        justify-content: flex-start;
+    }
+
+    #menu a {
+        font-size: 0.95rem;
+    }
+}
+
+/* ---------- Acessibilidade ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
