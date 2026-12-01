@@ -934,8 +934,6 @@ a {
     }
 }
 
-/* ---------- Celular na horizontal ---------- */
-
 @media (max-height: 480px) and (orientation: landscape) {
 
     header {
