@@ -1,0 +1,753 @@
+
+@import url("https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap");
+
+/* =========================
+   IDENTIDADE VISUAL
+========================= */
+
+:root {
+    --vermelho: #c8102e;
+    --vinho: #6e0b1a;
+    --branco: #ffffff;
+    --fumaca: #f5f1f1;
+    --tinta: #1d1517;
+    --cinza: #5b5053;
+    --linha: #e4dcdd;
+
+    --titulo: "Oswald", sans-serif;
+    --texto: "Source Serif 4", Georgia, serif;
+
+    --margem: 1.25rem;
+    --faixa: 16px;
+    --listra: 28px;
+
+    --listras: repeating-linear-gradient(
+        90deg,
+        var(--branco) 0 var(--listra),
+        var(--vermelho) var(--listra) calc(var(--listra) * 2)
+    );
+}
+
+
+/* =========================
+   CONFIGURAÇÕES GERAIS
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+}
+
+body {
+    background: var(--branco);
+    color: var(--tinta);
+    font-family: var(--texto);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    overflow-x: clip;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+h1, h2, h3 {
+    font-family: var(--titulo);
+    line-height: 1.15;
+    overflow-wrap: break-word;
+}
+
+p {
+    margin-bottom: 1rem;
+}
+
+section {
+    scroll-margin-top: 2rem;
+}
+
+
+/* =========================
+   CABEÇALHO
+========================= */
+
+header {
+    position: relative;
+
+    display: grid;
+
+    grid-template-columns: auto 1fr;
+
+    grid-template-areas:
+        "logo titulo"
+        "logo menu";
+
+    align-items: center;
+
+    column-gap: 2rem;
+    row-gap: 0.75rem;
+
+    padding: 2.5rem max(var(--margem), calc((100% - 1080px) / 2));
+
+    padding-bottom: calc(var(--faixa) + 1.75rem);
+
+    background: var(--vermelho);
+    color: var(--branco);
+}
+
+header::after {
+    content: "";
+
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: var(--faixa);
+
+    background: var(--listras);
+}
+
+header img {
+    grid-area: logo;
+
+    width: 110px;
+    height: 110px;
+
+    padding: 8px;
+
+    border-radius: 50%;
+
+    background: var(--branco);
+
+    object-fit: contain;
+}
+
+header h1 {
+    grid-area: titulo;
+
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+}
+
+#menu {
+    grid-area: menu;
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+#menu a {
+    display: inline-flex;
+    align-items: center;
+
+    min-height: 44px;
+
+    padding: 0.3rem 0.75rem;
+
+    color: var(--branco);
+
+    font-family: var(--titulo);
+    font-size: 1.1rem;
+
+    text-decoration: none;
+
+    border-bottom: 2px solid transparent;
+
+    transition: 0.2s;
+}
+
+#menu a:hover {
+    border-color: var(--branco);
+}
+
+
+/* =========================
+   CONTEÚDO PRINCIPAL
+========================= */
+
+main {
+    width: 100%;
+    max-width: 1080px;
+
+    margin: auto;
+
+    padding: 3.5rem var(--margem) 2rem;
+}
+
+main > section + section {
+    margin-top: 5rem;
+}
+
+h2 {
+    margin-bottom: 1.75rem;
+
+    color: var(--vinho);
+
+    font-size: clamp(1.7rem, 4vw, 2.3rem);
+    font-weight: 600;
+}
+
+h2::after {
+    content: "";
+
+    display: block;
+
+    width: 56px;
+    height: 4px;
+
+    margin-top: 0.6rem;
+
+    background: var(--vermelho);
+}
+
+.descricao-secao {
+    max-width: 65ch;
+    margin-bottom: 2rem;
+
+    color: var(--cinza);
+}
+
+
+/* =========================
+   APRESENTAÇÃO
+========================= */
+
+#apresentacao {
+    display: grid;
+
+    grid-template-columns: 0.9fr 1.1fr;
+
+    align-items: center;
+
+    gap: 3rem;
+}
+
+.subtitulo {
+    display: inline-block;
+
+    margin-bottom: 1rem;
+
+    color: var(--vermelho);
+
+    font-family: var(--titulo);
+    font-size: 1rem;
+    font-weight: 600;
+
+    letter-spacing: 0.12em;
+}
+
+.apresentacao-texto h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.apresentacao-texto p {
+    color: var(--cinza);
+}
+
+.foto-destaque {
+    position: relative;
+    overflow: hidden;
+}
+
+.foto-destaque img {
+    width: 100%;
+    height: 380px;
+
+    object-fit: cover;
+
+    border-radius: 4px;
+}
+
+.foto-destaque span {
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+
+    padding: 1rem;
+
+    background: linear-gradient(
+        transparent,
+        rgba(0, 0, 0, 0.8)
+    );
+
+    color: var(--branco);
+
+    font-family: var(--titulo);
+    font-size: 1.3rem;
+}
+
+
+/* =========================
+   SOBRE O CT
+========================= */
+
+.sobre-grid {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 2.5rem;
+
+    align-items: center;
+}
+
+.sobre-imagem img {
+    width: 100%;
+    height: 330px;
+
+    object-fit: cover;
+
+    border: 1px solid var(--linha);
+    border-radius: 4px;
+}
+
+.sobre-texto h3 {
+    margin-bottom: 1rem;
+
+    color: var(--vinho);
+
+    font-size: 1.7rem;
+}
+
+.sobre-texto p {
+    color: var(--cinza);
+}
+
+
+/* =========================
+   ESTRUTURA
+========================= */
+
+.estrutura-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 2rem;
+}
+
+article {
+    overflow: hidden;
+
+    background: var(--fumaca);
+
+    border-top: 5px solid var(--vermelho);
+
+    transition: transform 0.25s;
+}
+
+article:hover {
+    transform: translateY(-5px);
+}
+
+article img {
+    width: 100%;
+    height: 260px;
+
+    object-fit: cover;
+}
+
+.card-conteudo {
+    padding: 1.5rem;
+}
+
+.card-conteudo h3 {
+    margin-bottom: 0.75rem;
+
+    color: var(--vinho);
+
+    font-size: 1.6rem;
+}
+
+.card-conteudo p {
+    margin: 0;
+
+    color: var(--cinza);
+}
+
+
+/* =========================
+   GALERIA
+========================= */
+
+.galeria-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 1rem;
+}
+
+.galeria-grid img {
+    width: 100%;
+    height: 230px;
+
+    object-fit: cover;
+
+    border-radius: 4px;
+
+    transition: transform 0.3s, filter 0.3s;
+}
+
+.galeria-grid img:hover {
+    transform: scale(1.025);
+    filter: brightness(0.85);
+}
+
+
+/* =========================
+   HISTÓRIA
+========================= */
+
+.historia-grid {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    align-items: center;
+
+    gap: 2.5rem;
+}
+
+.historia-grid p {
+    color: var(--cinza);
+}
+
+.historia-grid img {
+    width: 100%;
+    height: 320px;
+
+    object-fit: cover;
+
+    border-radius: 4px;
+    border: 1px solid var(--linha);
+}
+
+
+/* =========================
+   RODAPÉ
+========================= */
+
+footer {
+    position: relative;
+
+    margin-top: 4rem;
+
+    padding: calc(var(--faixa) + 2.25rem) var(--margem) 2.25rem;
+
+    background: var(--vermelho);
+    color: var(--branco);
+
+    text-align: center;
+}
+
+footer::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: var(--faixa);
+
+    background: var(--listras);
+}
+
+footer p {
+    margin-bottom: 0.5rem;
+}
+
+footer a {
+    display: inline-block;
+
+    margin-top: 0.75rem;
+
+    color: var(--branco);
+
+    font-family: var(--titulo);
+
+    text-underline-offset: 4px;
+}
+
+footer a:hover {
+    color: #ff9aa6;
+}
+
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 1024px) {
+
+    :root {
+        --margem: 1.75rem;
+    }
+
+    header {
+        column-gap: 1.5rem;
+    }
+
+    header img {
+        width: 95px;
+        height: 95px;
+    }
+
+    #apresentacao {
+        gap: 2rem;
+    }
+
+    .foto-destaque img {
+        height: 320px;
+    }
+
+    .galeria-grid img {
+        height: 190px;
+    }
+}
+
+
+/* =========================
+   TABLET PEQUENO
+========================= */
+
+@media (max-width: 760px) {
+
+    :root {
+        --margem: 1.25rem;
+        --listra: 22px;
+        --faixa: 14px;
+    }
+
+    header {
+        grid-template-columns: 1fr;
+
+        grid-template-areas:
+            "logo"
+            "titulo"
+            "menu";
+
+        justify-items: center;
+
+        text-align: center;
+
+        gap: 1rem;
+    }
+
+    header img {
+        width: 88px;
+        height: 88px;
+    }
+
+    #menu {
+        justify-content: center;
+    }
+
+    main {
+        padding-top: 2.5rem;
+    }
+
+    main > section + section {
+        margin-top: 3.5rem;
+    }
+
+    #apresentacao,
+    .sobre-grid,
+    .historia-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .foto-destaque {
+        grid-row: 1;
+    }
+
+    .foto-destaque img {
+        height: 300px;
+    }
+
+    .sobre-imagem img,
+    .historia-grid img {
+        height: 280px;
+    }
+
+    .estrutura-grid {
+        gap: 1.25rem;
+    }
+
+    .galeria-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .galeria-grid img {
+        height: 190px;
+    }
+}
+
+
+/* =========================
+   CELULAR
+========================= */
+
+@media (max-width: 480px) {
+
+    :root {
+        --margem: 1rem;
+        --listra: 18px;
+        --faixa: 12px;
+    }
+
+    body {
+        font-size: 1rem;
+        line-height: 1.65;
+    }
+
+    header {
+        padding-top: 1.5rem;
+        padding-bottom: calc(var(--faixa) + 1.25rem);
+    }
+
+    header img {
+        width: 76px;
+        height: 76px;
+    }
+
+    header h1 {
+        font-size: clamp(1.7rem, 7vw, 2.2rem);
+    }
+
+    #menu {
+        gap: 0.15rem;
+    }
+
+    #menu a {
+        padding: 0.35rem 0.5rem;
+        font-size: 0.95rem;
+    }
+
+    main {
+        padding-top: 2rem;
+    }
+
+    main > section + section {
+        margin-top: 3rem;
+    }
+
+    h2 {
+        font-size: 1.75rem;
+        margin-bottom: 1.25rem;
+    }
+
+    #apresentacao {
+        gap: 1.25rem;
+    }
+
+    .apresentacao-texto h2 {
+        font-size: 2rem;
+    }
+
+    .foto-destaque img {
+        height: 230px;
+    }
+
+    .sobre-imagem img,
+    .historia-grid img {
+        height: 230px;
+    }
+
+    .estrutura-grid {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+    }
+
+    article img {
+        height: 220px;
+    }
+
+    .card-conteudo {
+        padding: 1.1rem;
+    }
+
+    .card-conteudo h3 {
+        font-size: 1.4rem;
+    }
+
+    .galeria-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.65rem;
+    }
+
+    .galeria-grid img {
+        height: 140px;
+    }
+
+    footer {
+        margin-top: 3rem;
+        padding-bottom: max(1.75rem, env(safe-area-inset-bottom));
+    }
+}
+
+
+/* =========================
+   CELULARES MUITO PEQUENOS
+========================= */
+
+@media (max-width: 360px) {
+
+    :root {
+        --margem: 0.85rem;
+    }
+
+    header h1 {
+        font-size: 1.6rem;
+    }
+
+    #menu a {
+        font-size: 0.85rem;
+        padding: 0.3rem 0.4rem;
+    }
+
+    .galeria-grid img {
+        height: 120px;
+    }
+
+}
+
+
+/* =========================
+   ACESSIBILIDADE
+========================= */
+
+:focus-visible {
+    outline: 3px solid var(--vermelho);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+
+}
