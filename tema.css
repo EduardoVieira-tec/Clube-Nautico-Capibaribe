@@ -1,0 +1,35 @@
+/* Acabamento profissional: carregue depois dos outros CSS. */
+:root{--sombra:0 1px 2px rgba(29,21,23,.06),0 8px 24px rgba(29,21,23,.08);--sombra-alta:0 2px 4px rgba(29,21,23,.08),0 18px 36px rgba(29,21,23,.14);--raio:8px}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.pular{position:absolute;left:1rem;top:-4rem;z-index:10;padding:.6rem 1rem;border-radius:4px;background:var(--tinta);color:#fff;transition:top .2s}
+.pular:focus{top:1rem}
+header img{box-shadow:0 4px 16px rgba(0,0,0,.28)}
+header h1{text-transform:uppercase;letter-spacing:.04em}
+#menu a{font-size:1rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
+h2{text-transform:uppercase;letter-spacing:.03em}
+main p{max-width:68ch}
+main img{border-radius:var(--raio)}
+#historia>img,.sobre-imagem img,.historia-grid img,.foto-destaque img{box-shadow:var(--sombra)}
+article{overflow:hidden;border-radius:var(--raio);box-shadow:var(--sombra);transition:transform .25s ease,box-shadow .25s ease}
+article:hover{transform:translateY(-4px);box-shadow:var(--sombra-alta)}
+article img{border-radius:0;transition:transform .6s ease}
+article:hover img{transform:scale(1.04)}
+.galeria-grid img{box-shadow:var(--sombra)}
+
+/* Linha do tempo (participações nacionais) */
+#historia .linha-tempo{grid-column:1/-1;margin:1rem 0 0;padding:0;list-style:none}
+#historia .linha-tempo li{display:grid;grid-template-columns:7.5rem 1fr;gap:0 1.25rem;margin:0;padding:1.25rem 0;border-left:0;border-top:1px solid var(--linha)}
+#historia .linha-tempo li:first-child{border-top:0}
+.ano{font-family:var(--titulo);font-size:1.5rem;font-weight:700;line-height:1.1;color:var(--vermelho)}
+.evento{font-family:var(--titulo);font-size:1.3rem;font-weight:500;line-height:1.25}
+#historia .linha-tempo li p{grid-column:2;margin:.35rem 0 0;padding:0;border:0;font-family:var(--texto);font-size:1rem;font-weight:400;line-height:1.6;color:var(--cinza)}
+
+#botao{border-radius:999px;box-shadow:0 4px 14px rgba(200,16,46,.3);letter-spacing:.08em;text-transform:uppercase}
+#botao:hover{box-shadow:0 6px 18px rgba(110,11,26,.35)}
+footer a{padding:.4rem 1.1rem;border:1px solid rgba(255,255,255,.65);border-radius:999px;text-decoration:none;transition:background .2s,color .2s}
+footer a:hover{background:#fff;color:var(--vermelho)}
+
+@media (max-width:480px){
+  #historia .linha-tempo li{grid-template-columns:1fr}
+  #historia .linha-tempo li p{grid-column:1}
+}

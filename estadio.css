@@ -1,0 +1,52 @@
+/* Página do estádio: usa o style.css como base (cabeçalho, menu, títulos, rodapé). */
+
+/* ---------- Apresentação ---------- */
+#apresentacao{display:grid;grid-template-columns:.9fr 1.1fr;gap:3rem;align-items:center}
+.subtitulo{display:inline-block;margin-bottom:1rem;color:var(--vermelho);font-family:var(--titulo);font-size:1rem;font-weight:600;letter-spacing:.12em}
+.apresentacao-texto h2{font-size:clamp(2rem,4vw,3rem)}
+.apresentacao-texto p{color:var(--cinza)}
+.foto-destaque{position:relative;overflow:hidden;border-radius:var(--raio,4px)}
+.foto-destaque img{width:100%;height:380px;object-fit:cover}
+.foto-destaque span{position:absolute;left:0;bottom:0;width:100%;padding:1rem;background:linear-gradient(transparent,rgba(0,0,0,.8));color:var(--branco);font-family:var(--titulo);font-size:1.3rem}
+.descricao-secao{max-width:65ch;margin-bottom:2rem;color:var(--cinza)}
+
+/* ---------- Ficha técnica ---------- */
+.dados{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem;margin:0}
+.dado{padding:1.1rem 1.25rem;background:var(--fumaca);border-top:4px solid var(--vermelho);border-radius:var(--raio,4px)}
+.dado dt{margin:0 0 .35rem;color:var(--cinza);font-family:var(--titulo);font-size:.9rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
+.dado dd{margin:0;color:var(--vinho);font-family:var(--titulo);font-size:1.4rem;font-weight:600;line-height:1.25}
+
+/* ---------- História ---------- */
+.historico-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}
+.historico-grid p{color:var(--cinza)}
+.historico-grid img{width:100%;height:340px;object-fit:cover;border:1px solid var(--linha)}
+
+/* ---------- Marcos (linha do tempo) ---------- */
+#marcos .linha-tempo{margin:0;padding:0;list-style:none}
+#marcos .linha-tempo li{display:grid;grid-template-columns:7.5rem 1fr;gap:0 1.25rem;margin:0;padding:1.25rem 0;border-top:1px solid var(--linha)}
+#marcos .linha-tempo li:first-child{border-top:0}
+#marcos .linha-tempo li p{grid-column:2;margin:.35rem 0 0;color:var(--cinza);font-size:1rem}
+
+/* ---------- Galeria ---------- */
+.galeria-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.galeria-grid img{width:100%;height:230px;object-fit:cover;transition:transform .3s,filter .3s}
+.galeria-grid img:hover{transform:scale(1.025);filter:brightness(.88)}
+
+/* ---------- Responsivo ---------- */
+@media (max-width:1024px){
+  .foto-destaque img{height:320px}
+  .galeria-grid img{height:190px}
+}
+@media (max-width:760px){
+  #apresentacao,.historico-grid{grid-template-columns:1fr;gap:1.5rem}
+  .foto-destaque{grid-row:1}
+  .foto-destaque img,.historico-grid img{height:280px}
+  .galeria-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:480px){
+  .foto-destaque img,.historico-grid img{height:230px}
+  .galeria-grid{gap:.65rem}
+  .galeria-grid img{height:140px}
+  #marcos .linha-tempo li{grid-template-columns:1fr}
+  #marcos .linha-tempo li p{grid-column:1}
+}

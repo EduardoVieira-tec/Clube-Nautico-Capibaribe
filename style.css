@@ -283,6 +283,10 @@ h2::after {
 }
 
 /* ---------- Conquistas ---------- */
+
+#conquistas{
+    margin-top: 90px    ;
+}
 #conquistas ul {
     max-width: 64ch;
     margin: 0;

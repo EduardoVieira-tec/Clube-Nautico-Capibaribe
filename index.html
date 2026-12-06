@@ -1,20 +1,27 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
  
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="História, títulos, ídolos e estrutura do Clube Náutico Capibaribe, o Timbu.">
+    <meta name="theme-color" content="#c8102e">
+    <link rel="icon" href="/imagens/4.webp">
  
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="reveal.css">
+    <link rel="stylesheet" href="tema.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap" rel="stylesheet">
  
     <title>História do Timba</title>
+    <script src="reveal.js" defer></script>
  
 </head>
  
 <body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
    
     <header>
  
@@ -26,19 +33,20 @@
 
             <a href="#historia">História</a>
             <a href="#conquistas">Conquistas</a>
-            <a href="#idolos">ídolos</a>
+            <a href="#idolos">Ídolos</a>
             <a href="treinamento.html">Centro de Treinamento</a>
+            <a href="estadio.html">Nossa Casa</a>
         </nav>
  
     </header>
  
-    <main>
+    <main id="conteudo">
  
         <section id="historia">
  
             <h2>Conheça um pouco da nossa história</h2>
  
-            <img
+            <img loading="lazy" decoding="async"
                 src="/imagens/1.jpg"
                 alt="Time Campeão do Hexa">
  
@@ -50,52 +58,21 @@
                 e o clube é conhecido pela tradicional camisa alvirrubra.
             </p>
  
-            <h2>Princípais participações em campeonatos nacionais</h2>
+            <h2>Principais participações em campeonatos nacionais</h2>
 
-            <li>
-                1967 - Vice campeão da Taça Brasil
-
-                <p>O Náutico chegou à decisão da competição, sendo derrotado pelo Palmeiras. 
-                O vice-campeonato garantiu ao clube uma vaga na Libertadores de 1968.</p>
-            </li> 
-
-            <li>
-                1990 - Semifinal da Copa do Brasil
-
-                <p>Uma das melhores campanhas do clube na competição.
-                 O Náutico chegou entre os quatro melhores times do torneio.</p>
-            </li>
-
-             <li>
-                1998 e 2011 - Vice campeão da Série B
-                
-                <p>O clube terminou essas duas edições na segunda colocação, 
-                destacando-se entre os principais participantes da competição.</p>
-            </li>  
-
-            <li>
-                1968 - Copa Libertadores da Ámerica
-
-                <p>O Náutico disputou a fase de grupos da Libertadores, tornando-se
-                 o primeiro clube pernambucano a participar da competição.</p>
-            </li>
-
-            <li>
-                2013 - Copa sul-americana
-
-                <p>Voltou a disputar uma competição continental depois de 45 anos. 
-                A participação terminou na segunda fase.</p>
-            </li>
+            <ul class="linha-tempo">
+<li><span class="ano">1967</span><span class="evento">Vice-campeão da Taça Brasil</span><p>O Náutico chegou à decisão da competição, sendo derrotado pelo Palmeiras. O vice-campeonato garantiu ao clube uma vaga na Libertadores de 1968.</p></li>
+<li><span class="ano">1968</span><span class="evento">Copa Libertadores da América</span><p>O Náutico disputou a fase de grupos da Libertadores, tornando-se o primeiro clube pernambucano a participar da competição.</p></li>
+<li><span class="ano">1990</span><span class="evento">Semifinal da Copa do Brasil</span><p>Uma das melhores campanhas do clube na competição. O Náutico chegou entre os quatro melhores times do torneio.</p></li>
+<li><span class="ano">1998 · 2011</span><span class="evento">Vice-campeão da Série B</span><p>O clube terminou essas duas edições na segunda colocação, destacando-se entre os principais participantes da competição.</p></li>
+<li><span class="ano">2013</span><span class="evento">Copa Sul-Americana</span><p>Voltou a disputar uma competição continental depois de 45 anos. A participação terminou na segunda fase.</p></li>
+</ul>
            
         </section>
-
-        <button id="botao">Clique aqui</button>
-
-                <p id="mensagem"></p>
  
         <section id="conquistas">
  
-                <h2>Princípais títulos conquistados</h2>
+                <h2>Principais títulos conquistados</h2>
  
                 <ul>
                     <li>24 Campeonatos Pernambucanos:</li>
@@ -104,9 +81,9 @@
                         sendo vice-campeão em 31 ocasiões.
                     </p>
  
-                    <li>1 Campeonato brasileiro da série C:</li>
+                    <li>1 Campeonato Brasileiro da Série C:</li>
  
-                    <p>Em 2019, o Náutico conquistou a série c em uma final eletrizante
+                    <p>Em 2019, o Náutico conquistou a Série C em uma final eletrizante
                         contra o time do Sampaio Corrêa.
                     </p>
                 </ul>
@@ -123,7 +100,7 @@
  
                 <h3 class="kuki">Kuki</h3>
 
-                <img src="/imagens/kuki.webp" alt="Kuki">
+                <img loading="lazy" decoding="async" src="/imagens/kuki.webp" alt="Kuki">
  
                 <p> Foi um dos grandes ídolos recentes do Náutico.
                     O atacante teve várias passagens pelo clube e conquistou 
@@ -137,7 +114,7 @@
                
                 <h3 class="bita">Bita</h3>
 
-                <img src="/imagens/bita.webp" alt="Bita">
+                <img loading="lazy" decoding="async" src="/imagens/bita.webp" alt="Bita">
  
                 <p>Um dos maiores nomes da história do clube. Foi o grande artilheiro
                     do Náutico na década de 1960 e teve papel fundamental no período do hexacampeonato
@@ -149,7 +126,7 @@
  
                 <h3 class="k9">Kieza</h3>
 
-                <img src="/imagens/kieza.webp" alt="Kieza">
+                <img loading="lazy" decoding="async" src="/imagens/kieza.webp" alt="Kieza">
  
                 <p>Atacante que teve grande destaque pelo Náutico, especialmente em 2011, quando foi um dos
                     principais responsáveis pelo acesso do clube à Série A. Em sua passagem, marcou muitos
